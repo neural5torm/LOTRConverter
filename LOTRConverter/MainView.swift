@@ -61,6 +61,8 @@ struct MainView: View {
                         .padding(.bottom, -5)
                         .popoverTip(currencyTip, arrowEdge: .bottom)
                         .onTapGesture {
+                            leftTyping = false
+                            rightTyping = false
                             showingSelectLeftCurrency.toggle()
                             currencyTip.invalidate(reason: .actionPerformed)
                         }
@@ -92,6 +94,8 @@ struct MainView: View {
                         .padding(.bottom, -5)
                         .popoverTip(currencyTip, arrowEdge: .bottom)
                         .onTapGesture {
+                            leftTyping = false
+                            rightTyping = false
                             showingSelectRightCurrency.toggle()
                             currencyTip.invalidate(reason: .actionPerformed)
                         }
@@ -128,7 +132,8 @@ struct MainView: View {
             try? Tips.configure()
         }
         .onTapGesture {
-            leftTyping = rightTyping = false
+            leftTyping = false
+            rightTyping = false
         }
         .onChange(of: leftAmount) {
             if leftTyping {
@@ -150,12 +155,10 @@ struct MainView: View {
             ExchangeInfoView()
         }
         .sheet(isPresented: $showingSelectLeftCurrency) {
-            leftTyping = rightTyping = false
-            SelectCurrencyView(currency: $leftCurrency, invite:"Select the currency you are starting with:")
+            SelectCurrencyView(currency: $leftCurrency, invite: "Select the currency you are starting with:")
         }
         .sheet(isPresented: $showingSelectRightCurrency) {
-            leftTyping = rightTyping = false
-            SelectCurrencyView(currency: $rightCurrency, invite:"Select the currency you are converting to:")
+            SelectCurrencyView(currency: $rightCurrency, invite: "Select the currency you are converting to:")
         }
     }
 }

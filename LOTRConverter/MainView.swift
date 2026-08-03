@@ -22,6 +22,7 @@ struct MainView: View {
     @State var showingSelectRightCurrency = false
     
     let currencyTip = CurrencyTip()
+    let rightCurrencyTip = RightCurrencyTip()
     
     var body: some View {
         ZStack {
@@ -92,12 +93,13 @@ struct MainView: View {
                                 .frame(height: 36)
                         }
                         .padding(.bottom, -5)
-                        .popoverTip(currencyTip, arrowEdge: .bottom)
+                        .popoverTip(rightCurrencyTip, arrowEdge: .bottom)
                         .onTapGesture {
                             leftTyping = false
                             rightTyping = false
                             showingSelectRightCurrency.toggle()
-                            currencyTip.invalidate(reason: .actionPerformed)
+                            rightCurrencyTip.invalidate(reason: .actionPerformed)
+
                         }
                         
                         TextField("Amount", value: $rightAmount, format:.number.precision(.fractionLength(0...2)))
